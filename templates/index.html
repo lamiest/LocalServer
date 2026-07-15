@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <main class="container">
+        <h1>{{ title }}</h1>
+        <p>This page is served by a dependency-free C web server.</p>
+        <section class="card">
+            <h2>Chatlog</h2>
+            <p>Messages are stored in <code>data/chatlog.tsv</code> and deleted after <code>{{ message_ttl_seconds }}</code> seconds.</p>
+            <form id="messageForm">
+                <label>Username <input name="username" id="chatUsername" value="anonymous" maxlength="40"></label>
+                <label>Message <textarea name="message" id="chatMessage" required maxlength="8000"></textarea></label>
+                <button type="submit">Send message using API</button>
+            </form>
+            <div class="button-row">
+                <button id="refreshMessagesButton" type="button">Refresh chatlog</button>
+                <button id="clearMessagesButton" type="button">Clear all messages</button>
+            </div>
+            <div id="chatMessages" class="chat-box"></div>
+            <pre id="messageOutput"></pre>
+        </section>
+        <section class="card">
+            <h2>Groq LLM chat</h2>
+            <p>This calls <code>POST /api/llm</code>. Keep your Groq API key on the server, not in browser JavaScript.</p>
+            <form id="llmForm">
+                <label>Username <input id="llmUsername" value="anonymous" maxlength="40"></label>
+                <label>System prompt <textarea id="llmSystem" maxlength="1000">You are a helpful assistant. Keep answers practical.</textarea></label>
+                <label>Ask Groq <textarea id="llmPrompt" required maxlength="6000" placeholder="Ask the LLM something..."></textarea></label>
+                <button id="llmButton" type="submit">Ask Groq</button>
+            </form>
+            <div id="llmAnswer" class="llm-answer"></div>
+            <pre id="llmOutput"></pre>
+        </section>
+        <section class="card">
+            <h2>WebSocket chat test</h2>
+            <label>WebSocket username <input id="wsUsername" value="websocket-user" maxlength="40"></label>
+            <div class="button-row">
+                <button id="connectWsButton" type="button">Connect WebSocket</button>
+                <button id="disconnectWsButton" type="button">Disconnect WebSocket</button>
+            </div>
+            <label>WebSocket message <input id="wsInput" placeholder="Type a WebSocket message"></label>
+            <button id="wsButton" type="button">Send WebSocket message</button>
+            <pre id="wsOutput"></pre>
+        </section>
+        <section class="card">
+            <h2>Session test</h2>
+            <p>You have visited this page {{ visits }} time(s).</p>
+            <button id="sessionButton" type="button">Check session API</button>
+            <pre id="sessionOutput"></pre>
+        </section>
+        <section class="card">
+            <h2>API health test</h2>
+            <button id="healthButton" type="button">Call /api/health</button>
+            <pre id="healthOutput"></pre>
+        </section>
+        <section class="card">
+            <h2>Contact form</h2>
+            <form id="contactForm">
+                <label>Name <input name="name" required></label>
+                <label>Message <textarea name="message" required></textarea></label>
+                <button type="submit">Send contact form</button>
+            </form>
+            <pre id="contactOutput"></pre>
+        </section>
+        <section class="card">
+            <h2>File upload</h2>
+            <form id="uploadForm">
+                <input id="uploadFile" type="file" name="file" required>
+                <button type="submit">Upload</button>
+            </form>
+            <pre id="uploadOutput"></pre>
+        </section>
+    </main>
+    <script src="/static/app.js"></script>
+</body>
+</html>
